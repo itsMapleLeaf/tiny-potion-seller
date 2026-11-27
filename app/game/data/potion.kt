@@ -1,19 +1,19 @@
 package game.data
 
-import godot.annotation.Export
-import godot.annotation.Script
-import godot.api.Resource
+import game.shared.getBounded
 import godot.common.extensions.convertToTitleCase
 import kotlinx.serialization.Serializable
 
 @Serializable
 data class Potion(
-    @Export val tier: Tier,
-    @Export val kind: Kind,
-    @Export val rating: Int,
+    val kind: Kind,
+    /** A number that determines the tier and star rating of the potion */
+    val quality: Int,
 ) : InventoryItem {
     override val displayName get() = "${tier.displayName} ${kind.displayName}"
     val magimins get() = kind.magimins
+    val tier get() = Tier.entries.getBounded(quality.floorDiv(6))
+    val rating get() = quality % 6
     val price get() = prices[tier]!![rating]
 
     companion object {
@@ -25,6 +25,17 @@ data class Potion(
             Tier.Superior to listOf(412, 463, 521, 587, 660, 742),
             Tier.Masterwork to listOf(928, 1044, 1174, 1321, 1486, 1672),
         )
+
+        fun qualityFromMagiminCount(magiminCount: Int): Int {
+            for ((tierIndex, tier) in Tier.entries.withIndex().reversed()) {
+                for ((checkpointIndex, checkpoint) in tier.starRatingMagiminCounts.withIndex().reversed()) {
+                    if (magiminCount >= checkpoint) {
+                        return tierIndex * 6 + checkpointIndex
+                    }
+                }
+            }
+            return 0
+        }
     }
 
     enum class Tier(val starRatingMagiminCounts: List<Int>) {
@@ -47,7 +58,6 @@ data class Potion(
                     nextTier?.minMagimins ?: maxMagimins
                 )
             }
-
     }
 
     enum class Kind(val magimins: MagiminCounts) {

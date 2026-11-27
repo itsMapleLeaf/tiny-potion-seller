@@ -137,7 +137,7 @@ class Main : Node() {
     private fun brew() {
         gameState.update {
             val result = cauldron.getBrewResult() ?: return@update
-            potions.add(result.potion, result.count)
+            potions.add(result.potion, result.brewedCount)
             cauldron.ingredients.clear()
         }
     }

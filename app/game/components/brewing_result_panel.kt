@@ -36,7 +36,7 @@ class BrewingResultPanel : PanelContainer() {
         contentContainer.show()
 
         brewingResultPotionSummary.potion = result.potion
-        brewingResultPotionSummary.brewedCount = result.count
+        brewingResultPotionSummary.brewedCount = result.brewedCount
 
         qualityMeter.checkpoints = result.potion.tier.magiminCheckpoints
         qualityMeter.value = result.magiminTotal

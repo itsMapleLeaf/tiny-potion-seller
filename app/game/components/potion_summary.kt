@@ -11,7 +11,7 @@ import godot.api.Label
 @Script
 @Tool
 class PotionSummary : Control() {
-    var potion = Potion(Potion.Tier.Minor, Potion.Kind.HealthPotion, 1)
+    var potion = Potion(Potion.Kind.HealthPotion, 3)
         set(value) {
             field = value
             update()
