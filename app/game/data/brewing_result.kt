@@ -1,6 +1,7 @@
 package game.data
 
 import godot.core.Color
+import kotlin.math.max
 import kotlin.random.Random
 
 
@@ -25,7 +26,7 @@ class BrewingResult(cauldron: CauldronState) {
         stability.applyBonus(Potion.qualityFromMagiminCount(magiminTotal)),
     )
 
-    val brewedCount = cauldron.ingredients.size / 2
+    val brewedCount = max(cauldron.ingredients.size / 2, 1)
 
     data class Stability(
         val summary: String,
@@ -44,7 +45,7 @@ class BrewingResult(cauldron: CauldronState) {
         }
 
         companion object {
-            fun fromDeviation(deviation: Double) =  when {
+            fun fromDeviation(deviation: Double) = when {
                 deviation <= 0.05 -> {
                     Stability(
                         summary = "Perfect!",
