@@ -107,7 +107,6 @@ class Main : Node() {
                 when (places.current) {
                     places.storefront -> {
                         gameState.update {
-                            potions.remove(potion)
                             startHaggle(potion)
                         }
                     }

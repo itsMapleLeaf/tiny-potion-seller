@@ -39,6 +39,8 @@ class GameState {
     }
 
     fun startHaggle(potion: Potion) {
+        if (haggle != null) return
+        potions.remove(potion)
         haggle = HaggleState(potion)
     }
 
@@ -95,6 +97,4 @@ class GameState {
         }
 
     }
-
-
 }
