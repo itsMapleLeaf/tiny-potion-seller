@@ -84,7 +84,7 @@ class Main : Node() {
             update { it.retryHaggle() }
         }
 
-        places.show(places.brewing)
+        places.show(places.ingredientStore)
 
         render()
     }
