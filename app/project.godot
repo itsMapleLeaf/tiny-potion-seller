@@ -28,7 +28,7 @@ naming/script_name_casing=2
 
 [editor_plugins]
 
-enabled=PackedStringArray()
+enabled=PackedStringArray("res://addons/godot_analyzer/plugin.cfg")
 
 [file_customization]
 
