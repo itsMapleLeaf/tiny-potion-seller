@@ -17,6 +17,7 @@ private val json = Json {
     prettyPrintIndent = "\t"
 }
 
+
 @Serializable
 class GameState {
     var dayNumber = 1
@@ -31,11 +32,18 @@ class GameState {
 
     var haggle: HaggleState? = null
 
-    fun save(): GameState {
-        FileAccess.open(SAVE_FILE_PATH, FileAccess.ModeFlags.WRITE).use {
-            it.storeString(json.encodeToString(this)).checkFileAccessError()
-        }
-        return this
+    fun addIngredientToCauldron(ingredient: Ingredient) {
+        ingredients.transfer(ingredient, cauldron.ingredients)
+    }
+
+    fun removeIngredientFromCauldron(ingredient: Ingredient) {
+        cauldron.ingredients.transfer(ingredient, ingredients)
+    }
+
+    fun brew() {
+        val result = cauldron.getBrewResult() ?: return
+        potions.add(result.potion, result.brewedCount)
+        cauldron.ingredients.clear()
     }
 
     fun startHaggle(potion: Potion) {
@@ -44,13 +52,22 @@ class GameState {
         haggle = HaggleState(potion)
     }
 
-    fun HaggleState.closeDeal() {
-        gold += price
-        haggle = null
+    fun completeHaggle() {
+        val haggle = haggle ?: return
+        gold += haggle.price
+        this.haggle = null
     }
 
-    fun HaggleState.retry() {
-        haggle = HaggleState(this.potion)
+    fun retryHaggle() {
+        val haggle = haggle ?: return
+        this.haggle = HaggleState(haggle.potion)
+    }
+
+    fun save(): GameState {
+        FileAccess.open(SAVE_FILE_PATH, FileAccess.ModeFlags.WRITE).use {
+            it.storeString(json.encodeToString(this)).checkFileAccessError()
+        }
+        return this
     }
 
     companion object {
@@ -95,6 +112,5 @@ class GameState {
             val timestamp = Time.getUnixTimeFromSystem().times(1000).toUInt()
             return "user://game.$timestamp.json"
         }
-
     }
 }

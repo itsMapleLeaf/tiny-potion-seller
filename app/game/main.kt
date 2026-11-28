@@ -4,7 +4,6 @@ import game.components.BrewingPanel
 import game.components.StockPanel
 import game.components.StorefrontPanel
 import game.data.GameState
-import game.data.Ingredient
 import game.shared.ensureNodeAs
 import game.shared.lazyNode
 import godot.annotation.Script
@@ -65,24 +64,29 @@ class Main : Node() {
     }
 
     override fun _ready() {
-        brewingPanel.brew.connectLambda { brew() }
-        brewingPanel.removeIngredientFromCauldron.connectLambda { removeIngredientFromCauldron(it) }
+        brewingPanel.brew.connectLambda {
+            update { it.brew() }
+        }
+
+        brewingPanel.removeIngredientFromCauldron.connectLambda { ingredient ->
+            update { it.removeIngredientFromCauldron(ingredient) }
+        }
 
         storefrontPanel.upsell.connectLambda {
-            gameState.update { haggle?.upsell() }
+            update { it.haggle?.upsell() }
         }
 
         storefrontPanel.closeDeal.connectLambda {
-            gameState.update { haggle?.closeDeal() }
+            update { it.completeHaggle() }
         }
 
         storefrontPanel.retry.connectLambda {
-            gameState.update { haggle?.retry() }
+            update { it.retryHaggle() }
         }
 
         places.show(places.brewing)
 
-        update()
+        render()
     }
 
     override fun _unhandledKeyInput(event: InputEvent) {
@@ -91,24 +95,29 @@ class Main : Node() {
         }
     }
 
+    private fun update(block: (GameState) -> Unit) {
+        block(gameState)
+        gameState.save()
+        render()
+    }
 
-    private fun update() {
+    private fun render() {
         goldCountLabel.set("text", gameState.gold.toString())
         brewingPanel.update(gameState)
 
         stockPanel.renderSections {
-            renderSection("Ingredients", gameState.ingredients) {
+            renderSection("Ingredients", gameState.ingredients) { ingredient ->
                 when (places.current) {
-                    places.brewing -> addIngredientToCauldron(it)
+                    places.brewing -> {
+                        update { it.addIngredientToCauldron(ingredient) }
+                    }
                 }
             }
 
             renderSection("Potions", gameState.potions) { potion ->
                 when (places.current) {
                     places.storefront -> {
-                        gameState.update {
-                            startHaggle(potion)
-                        }
+                        update { it.startHaggle(potion) }
                     }
                 }
             }
@@ -118,32 +127,5 @@ class Main : Node() {
             null -> storefrontPanel.renderPending()
             else -> storefrontPanel.renderHaggle(haggle)
         }
-    }
-
-
-    private fun addIngredientToCauldron(ingredient: Ingredient) {
-        gameState.update {
-            ingredients.transfer(ingredient, cauldron.ingredients)
-        }
-    }
-
-    private fun removeIngredientFromCauldron(ingredient: Ingredient) {
-        gameState.update {
-            cauldron.ingredients.transfer(ingredient, ingredients)
-        }
-    }
-
-    private fun brew() {
-        gameState.update {
-            val result = cauldron.getBrewResult() ?: return@update
-            potions.add(result.potion, result.brewedCount)
-            cauldron.ingredients.clear()
-        }
-    }
-
-    private fun GameState.update(block: GameState.() -> Unit) {
-        block()
-        save()
-        update()
     }
 }
