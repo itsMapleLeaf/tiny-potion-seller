@@ -1,8 +1,13 @@
 package game.data
 
+import godot.common.extensions.convertToTitleCase
 
-enum class Ingredient(override val displayName: String, val magimins: MagiminCounts) : InventoryItem {
-    Feyberry("Feyberry", magiminCounts(a = 6)),
-    MandrakeRoot("Mandrake Root", magiminCounts(b = 6)),
-    SackOfSlime("Sack of Slime", magiminCounts(c = 6)),
+
+enum class Ingredient(val magimins: MagiminCounts) : InventoryItem {
+    Feyberry(magiminCounts(a = 6)),
+    MandrakeRoot(magiminCounts(b = 6)),
+    SackOfSlime(magiminCounts(c = 6)),
+    ;
+
+    override val displayName = name.convertToTitleCase()
 }
