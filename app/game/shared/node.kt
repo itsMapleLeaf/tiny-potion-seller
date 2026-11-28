@@ -23,6 +23,29 @@ fun Node.clearNonPlaceholderChildren() {
     }
 }
 
+fun Node.replaceChildren(
+    newChildren: Iterable<Node>,
+    removePlaceholders: Boolean = false,
+) {
+    getChildren().forEach {
+        if (it !is InstancePlaceholder || removePlaceholders) {
+            it.queueFree()
+        }
+    }
+    newChildren.forEach(::addChild)
+}
+
+fun <T> Node.mapToChildren(
+    iterable: Iterable<T>,
+    removePlaceholders: Boolean = false,
+    toChild: (T) -> Node,
+) {
+    replaceChildren(
+        iterable.map(toChild),
+        removePlaceholders,
+    )
+}
+
 
 class VisibleSwitch(vararg val nodes: CanvasItem) {
     fun showOnly(shownNode: CanvasItem) {
