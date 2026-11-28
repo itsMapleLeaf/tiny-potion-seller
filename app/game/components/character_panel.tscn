@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://kemxbj78ftls"]
+
+[ext_resource type="Texture2D" uid="uid://cnchfqg4ygo3p" path="res://game/assets/characters/subaru.png" id="1_bnrdn"]
+[ext_resource type="Script" uid="uid://cjp4gyr4ukldn" path="res://game/components/character_panel.gd" id="1_inqap"]
+
+[node name="CharacterPanel" type="VBoxContainer" unique_id=626982381]
+offset_right = 375.0
+offset_bottom = 443.0
+size_flags_horizontal = 3
+size_flags_vertical = 4
+theme_override_constants/separation = 24
+alignment = 1
+script = ExtResource("1_inqap")
+character_name = "Subaru"
+tagline = "Ingredient Boutique Owner"
+avatar_texture = ExtResource("1_bnrdn")
+quote = "Welcome!
+See anything you like?"
+
+[node name="Identity" type="VBoxContainer" parent="." unique_id=1939340670]
+layout_mode = 2
+theme_override_constants/separation = -3
+
+[node name="Name" type="Label" parent="Identity" unique_id=691462546]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Subaru"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Tagline" type="Label" parent="Identity" unique_id=1266267320]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.8802078, 0.8802077, 0.8802078, 1)
+theme_override_font_sizes/font_size = 20
+text = "Ingredient Boutique Owner"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="AvatarPanel" type="PanelContainer" parent="." unique_id=2089446278]
+layout_mode = 2
+size_flags_horizontal = 4
+metadata/_edit_group_ = true
+
+[node name="AvatarImage" type="TextureRect" parent="AvatarPanel" unique_id=1704901453]
+unique_name_in_owner = true
+texture_filter = 4
+custom_minimum_size = Vector2(180, 180)
+layout_mode = 2
+texture = ExtResource("1_bnrdn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=155178389]
+layout_mode = 2
+theme_override_constants/margin_bottom = 8
+
+[node name="Quote" type="Label" parent="MarginContainer" unique_id=1439776175]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/line_spacing = -3
+theme_override_font_sizes/font_size = 22
+text = "\"Welcome!
+See anything you like?\""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
