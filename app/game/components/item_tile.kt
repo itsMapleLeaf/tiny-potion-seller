@@ -1,5 +1,6 @@
 package game.components
 
+import game.shared.PackedSceneCompanion
 import game.shared.lazyNode
 import godot.annotation.Export
 import godot.annotation.Script
@@ -11,6 +12,8 @@ import godot.extension.connectLambda
 
 @Script
 class ItemTile : Control() {
+    companion object : PackedSceneCompanion<ItemTile>("uid://bw7bonlmpmgv")
+
     val pressed by signal0()
 
     @Export
