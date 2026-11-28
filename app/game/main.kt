@@ -1,6 +1,7 @@
 package game
 
 import game.components.BrewingPanel
+import game.components.IngredientStorePanel
 import game.components.StockPanel
 import game.components.StorefrontPanel
 import game.data.GameState
@@ -22,7 +23,7 @@ class Main : Node() {
     private val stockPanel by lazyNode<StockPanel>("%StockPanel")
     private val brewingPanel by lazyNode<BrewingPanel>("%BrewingPanel")
     private val storefrontPanel by lazyNode<StorefrontPanel>("%StorefrontPanel")
-    private val ingredientStorePanel by lazyNode<Control>("%IngredientStorePanel")
+    private val ingredientStorePanel by lazyNode<IngredientStorePanel>("%IngredientStorePanel")
     private val adventureGuildPanel by lazyNode<Control>("%AdventureGuildPanel")
     private val placeButtonsContainer by lazyNode<Control>("%Places")
 
@@ -83,6 +84,8 @@ class Main : Node() {
         storefrontPanel.retry.connectLambda {
             update { it.retryHaggle() }
         }
+
+        ingredientStorePanel.render(gameState.shopStock)
 
         places.show(places.ingredientStore)
 

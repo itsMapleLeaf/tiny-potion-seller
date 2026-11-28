@@ -30,6 +30,13 @@ class ItemTile : Control() {
             countLabel.text = "x $value"
         }
 
+    @Export
+    var disabled = false
+        set(value) {
+            field = value
+            button.disabled = value
+        }
+
     private val nameLabel by lazyNode<Label>("%NameLabel")
     private val countLabel by lazyNode<Label>("%CountLabel")
     private val button by lazyNode<Button>("%Button")

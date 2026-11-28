@@ -32,6 +32,8 @@ class GameState {
 
     var haggle: HaggleState? = null
 
+    val shopStock = Inventory<Ingredient>()
+
     fun addIngredientToCauldron(ingredient: Ingredient) {
         ingredients.transfer(ingredient, cauldron.ingredients)
     }
@@ -72,9 +74,13 @@ class GameState {
 
     companion object {
         fun newGame() = GameState().apply {
-            ingredients.add(Ingredient.Feyberry, 10)
-            ingredients.add(Ingredient.MandrakeRoot, 10)
-            ingredients.add(Ingredient.SackOfSlime, 10)
+            ingredients.add(Ingredient.Feyberry, 6)
+            ingredients.add(Ingredient.MandrakeRoot, 6)
+            ingredients.add(Ingredient.SackOfSlime, 6)
+
+            shopStock.add(Ingredient.Feyberry, 12)
+            shopStock.add(Ingredient.MandrakeRoot, 12)
+            shopStock.add(Ingredient.SackOfSlime, 12)
         }
 
         fun loadOrCreate(): GameState {
